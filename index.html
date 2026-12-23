@@ -23,6 +23,81 @@ label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{widt
 .infobox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:13px;padding:10px;margin-top:8px}
 .totals{background:#101D35;color:#fff;border-radius:16px;padding:14px;margin-top:12px}.totals b{color:#fdba74}
 @media(max-width:700px){.docline{grid-template-columns:1fr 70px 96px 34px}.line-total{grid-column:1/-1;padding-top:0}}
+
+/* ===== Animations professionnelles BPM ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1)}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#eef3f8,#e7eef7)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes logoIn{0%{opacity:0;transform:scale(.65) rotate(-5deg)}65%{opacity:1;transform:scale(1.07) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes loadBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shine{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(55px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastIn{0%{opacity:0;transform:translate(-50%,22px) scale(.94)}70%{opacity:1;transform:translate(-50%,-3px) scale(1.02)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes growBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rowIn{from{opacity:0}to{opacity:1}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(249,115,22,.45)}100%{box-shadow:0 0 0 24px rgba(249,115,22,0)}}
+#splash{overflow:hidden;background:linear-gradient(135deg,#101D35,#28558D,#101D35);background-size:220% 220%;animation:gradientMove 4s ease infinite;transition:opacity .38s var(--ease),visibility .38s}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#splash:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.34),transparent 68%);top:-150px;right:-130px;animation:floaty 3.4s ease-in-out infinite}
+#splash:after{content:"";position:absolute;left:50%;bottom:13%;width:min(240px,62vw);height:5px;margin-left:min(-120px,-31vw);border-radius:99px;background:linear-gradient(90deg,#f97316,#fdba74);transform-origin:left;animation:loadBar 1.05s var(--ease) both}
+#splash>*{position:relative;z-index:1;text-align:center;padding:0 18px}
+#splash .logo{animation:logoIn .72s var(--spring) both,pulseRing 1.25s ease-out .55s 2}
+#splash h1{animation:fadeUp .65s var(--ease) .18s both}
+#splash p{animation:fadeUp .65s var(--ease) .34s both;color:#dbeafe}
+.logo{transition:transform .35s var(--spring),box-shadow .35s}
+.logo:hover{transform:scale(1.05) rotate(-1deg)}
+.login{background:linear-gradient(135deg,#101D35,#28558D,#101D35);background-size:220% 220%;animation:gradientMove 9s ease infinite}
+.login .card{animation:sheetUp .68s var(--spring) both;box-shadow:0 24px 60px rgba(0,0,0,.30)}
+.login .logo{animation:floaty 3.6s ease-in-out infinite}
+.main{animation:pageIn .48s var(--ease) both}
+.main>h1{animation:fadeUp .5s var(--ease) both}
+.hero{position:relative;overflow:hidden;animation:fadeUp .58s var(--ease) both;box-shadow:0 18px 38px rgba(16,29,53,.22)}
+.hero:after{content:"";position:absolute;top:0;bottom:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:shine 3.8s ease-in-out 1s infinite;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.kpi,.card,.tablewrap{animation:fadeUp .55s var(--ease) both;transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.grid .kpi:nth-child(2){animation-delay:.05s}.grid .kpi:nth-child(3){animation-delay:.10s}.grid .kpi:nth-child(4){animation-delay:.15s}.grid .kpi:nth-child(5){animation-delay:.20s}.grid .kpi:nth-child(6){animation-delay:.25s}.grid .kpi:nth-child(7){animation-delay:.30s}.grid .kpi:nth-child(8){animation-delay:.35s}.grid .kpi:nth-child(9){animation-delay:.40s}.grid .kpi:nth-child(10){animation-delay:.45s}.grid .kpi:nth-child(11){animation-delay:.50s}.grid .kpi:nth-child(12){animation-delay:.55s}
+.kpi:hover,.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,29,53,.15)}
+.kpi:active{transform:scale(.98)}
+.btn{position:relative;overflow:hidden;transition:transform .22s var(--ease),box-shadow .22s,filter .22s;text-decoration:none;display:inline-block}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-150%) skewX(-18deg);pointer-events:none}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 10px 22px rgba(249,115,22,.24)}
+.btn:hover:after{animation:shine .75s ease}
+.btn:active{transform:scale(.96);box-shadow:none}
+input,select,textarea{transition:border-color .22s,box-shadow .22s,transform .22s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#f97316;box-shadow:0 0 0 4px rgba(249,115,22,.16)}
+.sidebar{animation:fadeIn .45s ease both}
+.sidebar button{transition:background .25s,color .25s,transform .25s var(--ease)}
+.sidebar button:hover{transform:translateX(5px)}
+.sidebar button.on{box-shadow:0 8px 20px rgba(40,85,141,.38)}
+.top{animation:fadeUp .45s var(--ease) both}
+.bottom{animation:sheetUp .5s var(--spring) both}
+.bottom button{transition:background .25s,color .25s,transform .25s var(--spring),box-shadow .25s}
+.bottom button:active{transform:scale(.92)}
+.bottom button.on{transform:translateY(-4px);box-shadow:0 10px 22px rgba(249,115,22,.34)}
+.toolbar{animation:fadeUp .5s var(--ease) .06s both}
+tr{animation:rowIn .42s ease both;transition:background .2s}
+tr:nth-child(2){animation-delay:.03s}tr:nth-child(3){animation-delay:.06s}tr:nth-child(4){animation-delay:.09s}tr:nth-child(5){animation-delay:.12s}tr:nth-child(6){animation-delay:.15s}tr:nth-child(7){animation-delay:.18s}tr:nth-child(8){animation-delay:.21s}
+tbody tr:hover,tr:hover td{background:#f8fbff}
+.badge{display:inline-block;animation:popIn .38s var(--spring) both}
+.modal{animation:fadeIn .28s ease both;backdrop-filter:blur(3px)}
+.sheet{animation:sheetUp .5s var(--spring) both;box-shadow:0 -18px 50px rgba(16,29,53,.25)}
+.toast{animation:toastIn .46s var(--spring) both}
+.bar{transform-origin:bottom;animation:growBar .75s var(--ease) both}
+.bar.orange{animation-delay:.12s}
+.prodPick{transition:transform .24s var(--ease),border-color .24s,background .24s,box-shadow .24s}
+.prodPick:hover{transform:translateX(4px);box-shadow:0 8px 20px rgba(40,85,141,.12)}
+.prodPick:active{transform:scale(.985)}
+.docline{animation:fadeUp .42s var(--spring) both}
+.docline:nth-child(2){animation-delay:.04s}.docline:nth-child(3){animation-delay:.08s}.docline:nth-child(4){animation-delay:.12s}.docline:nth-child(5){animation-delay:.16s}
+.infobox,.totals{animation:fadeUp .42s var(--ease) both}
+@media(max-width:860px){.kpi:hover,.card:hover{transform:none}.hero h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head><body>
 <div id="splash"><div class="logo">BPM</div><h1>Bengaly Plomberie Moderne</h1><p>Chantiers, personnel, stock et finances en un seul espace</p></div>
 <div id="root"></div><div id="modal"></div><div id="toast"></div>
@@ -158,6 +233,81 @@ function printDoc(coll,id){const x=byId(coll,id),c=byId('clients',x.clientId)||{
 .infobox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:13px;padding:10px;margin-top:8px}
 .totals{background:#101D35;color:#fff;border-radius:16px;padding:14px;margin-top:12px}.totals b{color:#fdba74}
 @media(max-width:700px){.docline{grid-template-columns:1fr 70px 96px 34px}.line-total{grid-column:1/-1;padding-top:0}}
+
+/* ===== Animations professionnelles BPM ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1)}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#eef3f8,#e7eef7)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes logoIn{0%{opacity:0;transform:scale(.65) rotate(-5deg)}65%{opacity:1;transform:scale(1.07) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes loadBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shine{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(55px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastIn{0%{opacity:0;transform:translate(-50%,22px) scale(.94)}70%{opacity:1;transform:translate(-50%,-3px) scale(1.02)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes growBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rowIn{from{opacity:0}to{opacity:1}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(249,115,22,.45)}100%{box-shadow:0 0 0 24px rgba(249,115,22,0)}}
+#splash{overflow:hidden;background:linear-gradient(135deg,#101D35,#28558D,#101D35);background-size:220% 220%;animation:gradientMove 4s ease infinite;transition:opacity .38s var(--ease),visibility .38s}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#splash:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.34),transparent 68%);top:-150px;right:-130px;animation:floaty 3.4s ease-in-out infinite}
+#splash:after{content:"";position:absolute;left:50%;bottom:13%;width:min(240px,62vw);height:5px;margin-left:min(-120px,-31vw);border-radius:99px;background:linear-gradient(90deg,#f97316,#fdba74);transform-origin:left;animation:loadBar 1.05s var(--ease) both}
+#splash>*{position:relative;z-index:1;text-align:center;padding:0 18px}
+#splash .logo{animation:logoIn .72s var(--spring) both,pulseRing 1.25s ease-out .55s 2}
+#splash h1{animation:fadeUp .65s var(--ease) .18s both}
+#splash p{animation:fadeUp .65s var(--ease) .34s both;color:#dbeafe}
+.logo{transition:transform .35s var(--spring),box-shadow .35s}
+.logo:hover{transform:scale(1.05) rotate(-1deg)}
+.login{background:linear-gradient(135deg,#101D35,#28558D,#101D35);background-size:220% 220%;animation:gradientMove 9s ease infinite}
+.login .card{animation:sheetUp .68s var(--spring) both;box-shadow:0 24px 60px rgba(0,0,0,.30)}
+.login .logo{animation:floaty 3.6s ease-in-out infinite}
+.main{animation:pageIn .48s var(--ease) both}
+.main>h1{animation:fadeUp .5s var(--ease) both}
+.hero{position:relative;overflow:hidden;animation:fadeUp .58s var(--ease) both;box-shadow:0 18px 38px rgba(16,29,53,.22)}
+.hero:after{content:"";position:absolute;top:0;bottom:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:shine 3.8s ease-in-out 1s infinite;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.kpi,.card,.tablewrap{animation:fadeUp .55s var(--ease) both;transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.grid .kpi:nth-child(2){animation-delay:.05s}.grid .kpi:nth-child(3){animation-delay:.10s}.grid .kpi:nth-child(4){animation-delay:.15s}.grid .kpi:nth-child(5){animation-delay:.20s}.grid .kpi:nth-child(6){animation-delay:.25s}.grid .kpi:nth-child(7){animation-delay:.30s}.grid .kpi:nth-child(8){animation-delay:.35s}.grid .kpi:nth-child(9){animation-delay:.40s}.grid .kpi:nth-child(10){animation-delay:.45s}.grid .kpi:nth-child(11){animation-delay:.50s}.grid .kpi:nth-child(12){animation-delay:.55s}
+.kpi:hover,.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,29,53,.15)}
+.kpi:active{transform:scale(.98)}
+.btn{position:relative;overflow:hidden;transition:transform .22s var(--ease),box-shadow .22s,filter .22s;text-decoration:none;display:inline-block}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-150%) skewX(-18deg);pointer-events:none}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 10px 22px rgba(249,115,22,.24)}
+.btn:hover:after{animation:shine .75s ease}
+.btn:active{transform:scale(.96);box-shadow:none}
+input,select,textarea{transition:border-color .22s,box-shadow .22s,transform .22s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#f97316;box-shadow:0 0 0 4px rgba(249,115,22,.16)}
+.sidebar{animation:fadeIn .45s ease both}
+.sidebar button{transition:background .25s,color .25s,transform .25s var(--ease)}
+.sidebar button:hover{transform:translateX(5px)}
+.sidebar button.on{box-shadow:0 8px 20px rgba(40,85,141,.38)}
+.top{animation:fadeUp .45s var(--ease) both}
+.bottom{animation:sheetUp .5s var(--spring) both}
+.bottom button{transition:background .25s,color .25s,transform .25s var(--spring),box-shadow .25s}
+.bottom button:active{transform:scale(.92)}
+.bottom button.on{transform:translateY(-4px);box-shadow:0 10px 22px rgba(249,115,22,.34)}
+.toolbar{animation:fadeUp .5s var(--ease) .06s both}
+tr{animation:rowIn .42s ease both;transition:background .2s}
+tr:nth-child(2){animation-delay:.03s}tr:nth-child(3){animation-delay:.06s}tr:nth-child(4){animation-delay:.09s}tr:nth-child(5){animation-delay:.12s}tr:nth-child(6){animation-delay:.15s}tr:nth-child(7){animation-delay:.18s}tr:nth-child(8){animation-delay:.21s}
+tbody tr:hover,tr:hover td{background:#f8fbff}
+.badge{display:inline-block;animation:popIn .38s var(--spring) both}
+.modal{animation:fadeIn .28s ease both;backdrop-filter:blur(3px)}
+.sheet{animation:sheetUp .5s var(--spring) both;box-shadow:0 -18px 50px rgba(16,29,53,.25)}
+.toast{animation:toastIn .46s var(--spring) both}
+.bar{transform-origin:bottom;animation:growBar .75s var(--ease) both}
+.bar.orange{animation-delay:.12s}
+.prodPick{transition:transform .24s var(--ease),border-color .24s,background .24s,box-shadow .24s}
+.prodPick:hover{transform:translateX(4px);box-shadow:0 8px 20px rgba(40,85,141,.12)}
+.prodPick:active{transform:scale(.985)}
+.docline{animation:fadeUp .42s var(--spring) both}
+.docline:nth-child(2){animation-delay:.04s}.docline:nth-child(3){animation-delay:.08s}.docline:nth-child(4){animation-delay:.12s}.docline:nth-child(5){animation-delay:.16s}
+.infobox,.totals{animation:fadeUp .42s var(--ease) both}
+@media(max-width:860px){.kpi:hover,.card:hover{transform:none}.hero h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head><body><div class="head"><div>${S.settings.logo?`<img src="${S.settings.logo}" style="height:80px">`:'<h1>BPM</h1>'}<h2>${esc(S.settings.nom)}</h2>${esc(S.settings.adresse)}<br>${esc(S.settings.telephone)}<br>${S.settings.nif?'NIF : '+esc(S.settings.nif):''} ${S.settings.rccm?'RCCM : '+esc(S.settings.rccm):''}</div><div><h1 class="orange">${coll==='devis'?'DEVIS':'FACTURE'}</h1><b>${esc(x.numero)}</b><br>${dfr(x.date)}</div></div><h3>Client : ${esc(c.nom||'')}</h3>${esc(c.telephone||'')} ${esc(c.adresse||'')}<table><tr><th>Désignation</th><th>Qté</th><th>Prix</th><th>Total</th></tr>${lines(x).map(l=>`<tr><td>${esc(l.designation)}</td><td>${l.qte}</td><td>${money(l.prix)}</td><td>${money(l.qte*l.prix)}</td></tr>`).join('')}</table><h3>Total HT : ${money(t.ht)}<br>Remise : ${money(x.remise)}<br>TVA ${num(x.tva)}%<br>Total TTC : ${money(t.ttc)}<br>Payé : ${money(paye(x))} · Reste : ${money(reste(coll,x))}</h3><p>${esc(x.notes||'')}</p><p>${esc(S.settings.conditions)}<br>${esc(S.settings.garantie)}</p><div style="display:flex;justify-content:space-between;margin-top:50px"><div>Signature client</div><div>Pour BPM<br>${S.settings.cachet?`<img src="${S.settings.cachet}" style="height:90px">`:''}${S.settings.signature?`<img src="${S.settings.signature}" style="height:70px">`:''}</div></div><script>print()<\/script></body></html>`);w.document.close()}
 function waDoc(coll,id){const x=byId(coll,id),c=byId('clients',x.clientId)||{};const txt=`Bonjour ${c.nom||''}, voici votre ${coll==='devis'?'devis':'facture'} ${x.numero} de ${S.settings.nom}. Total : ${money(totalDoc(x).ttc)}. Reste : ${money(reste(coll,x))}. Merci.`;window.open('https://wa.me/'+wa(c.whatsapp||c.telephone||'')+'?text='+encodeURIComponent(txt),'_blank')}
 function caisse(){const b=balances();return `<h1>💰 Caisse et trésorerie</h1><div class="grid">${Object.entries(b).map(([k,v])=>`<div class="kpi"><span class="muted">${k}</span><b>${money(v)}</b></div>`).join('')}</div><div class="toolbar"><button class="btn" onclick="openForm('transactions')">+ Entrée / Sortie / Transfert</button><button class="btn btn2" onclick="audit('Clôture de caisse');toast('Clôture enregistrée dans le journal')">Clôture du jour</button></div>${table('transactions',MOD.transactions.cols)}`}
@@ -185,7 +335,7 @@ function journal(){return `<h1>📜 Journal des opérations</h1><div class="tabl
 function trash(){return `<h1>🗑️ Corbeille</h1>${S.corbeille.map(x=>`<div class="card" style="margin-bottom:10px"><b>${esc(x.coll)}</b> · ${esc(x.date)} · ${esc(x.item.nom||x.item.titre||x.item.designation||x.item.numero||'')} <button class="btn small" onclick="restoreTrash('${x.id}')">Restaurer</button></div>`).join('')||'<div class="card">Corbeille vide</div>'}`}
 function restoreTrash(id){const i=S.corbeille.findIndex(x=>x.id===id),x=S.corbeille[i];S[x.coll].unshift(x.item);S.corbeille.splice(i,1);audit('Restauration '+x.coll);save();render()}
 load();const sid=sessionStorage.getItem('bpm_user');me=S.users.find(u=>u.id===sid&&u.actif==='Oui')||null;
-setTimeout(()=>{$('#splash').style.display='none';me?render():showLogin()},700);
+setTimeout(()=>{const sp=$('#splash');sp.classList.add('hide');me?render():showLogin();setTimeout(()=>sp.style.display='none',420)},1150);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.addEventListener('offline',()=>toast('Hors ligne : les données restent dans le téléphone'));
 window.addEventListener('online',()=>toast('Internet revenu'));
