@@ -98,6 +98,12 @@ tbody tr:hover,tr:hover td{background:#f8fbff}
 .infobox,.totals{animation:fadeUp .42s var(--ease) both}
 @media(max-width:860px){.kpi:hover,.card:hover{transform:none}.hero h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== Mise à jour automatique BPM ===== */
+.update-banner{position:fixed;left:12px;right:12px;bottom:88px;z-index:80;background:#101D35;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;box-shadow:0 18px 42px rgba(16,29,53,.35);display:flex;gap:12px;align-items:center;justify-content:space-between;animation:sheetUp .5s var(--spring) both}
+.update-banner b{display:block}.update-banner span{color:#dbeafe;font-size:14px}
+.update-banner button{flex:0 0 auto}
+@media(min-width:861px){.update-banner{left:auto;right:22px;bottom:22px;width:430px}}
 </style></head><body>
 <div id="splash"><div class="logo">BPM</div><h1>Bengaly Plomberie Moderne</h1><p>Chantiers, personnel, stock et finances en un seul espace</p></div>
 <div id="root"></div><div id="modal"></div><div id="toast"></div>
@@ -308,6 +314,12 @@ tbody tr:hover,tr:hover td{background:#f8fbff}
 .infobox,.totals{animation:fadeUp .42s var(--ease) both}
 @media(max-width:860px){.kpi:hover,.card:hover{transform:none}.hero h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== Mise à jour automatique BPM ===== */
+.update-banner{position:fixed;left:12px;right:12px;bottom:88px;z-index:80;background:#101D35;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;box-shadow:0 18px 42px rgba(16,29,53,.35);display:flex;gap:12px;align-items:center;justify-content:space-between;animation:sheetUp .5s var(--spring) both}
+.update-banner b{display:block}.update-banner span{color:#dbeafe;font-size:14px}
+.update-banner button{flex:0 0 auto}
+@media(min-width:861px){.update-banner{left:auto;right:22px;bottom:22px;width:430px}}
 </style></head><body><div class="head"><div>${S.settings.logo?`<img src="${S.settings.logo}" style="height:80px">`:'<h1>BPM</h1>'}<h2>${esc(S.settings.nom)}</h2>${esc(S.settings.adresse)}<br>${esc(S.settings.telephone)}<br>${S.settings.nif?'NIF : '+esc(S.settings.nif):''} ${S.settings.rccm?'RCCM : '+esc(S.settings.rccm):''}</div><div><h1 class="orange">${coll==='devis'?'DEVIS':'FACTURE'}</h1><b>${esc(x.numero)}</b><br>${dfr(x.date)}</div></div><h3>Client : ${esc(c.nom||'')}</h3>${esc(c.telephone||'')} ${esc(c.adresse||'')}<table><tr><th>Désignation</th><th>Qté</th><th>Prix</th><th>Total</th></tr>${lines(x).map(l=>`<tr><td>${esc(l.designation)}</td><td>${l.qte}</td><td>${money(l.prix)}</td><td>${money(l.qte*l.prix)}</td></tr>`).join('')}</table><h3>Total HT : ${money(t.ht)}<br>Remise : ${money(x.remise)}<br>TVA ${num(x.tva)}%<br>Total TTC : ${money(t.ttc)}<br>Payé : ${money(paye(x))} · Reste : ${money(reste(coll,x))}</h3><p>${esc(x.notes||'')}</p><p>${esc(S.settings.conditions)}<br>${esc(S.settings.garantie)}</p><div style="display:flex;justify-content:space-between;margin-top:50px"><div>Signature client</div><div>Pour BPM<br>${S.settings.cachet?`<img src="${S.settings.cachet}" style="height:90px">`:''}${S.settings.signature?`<img src="${S.settings.signature}" style="height:70px">`:''}</div></div><script>print()<\/script></body></html>`);w.document.close()}
 function waDoc(coll,id){const x=byId(coll,id),c=byId('clients',x.clientId)||{};const txt=`Bonjour ${c.nom||''}, voici votre ${coll==='devis'?'devis':'facture'} ${x.numero} de ${S.settings.nom}. Total : ${money(totalDoc(x).ttc)}. Reste : ${money(reste(coll,x))}. Merci.`;window.open('https://wa.me/'+wa(c.whatsapp||c.telephone||'')+'?text='+encodeURIComponent(txt),'_blank')}
 function caisse(){const b=balances();return `<h1>💰 Caisse et trésorerie</h1><div class="grid">${Object.entries(b).map(([k,v])=>`<div class="kpi"><span class="muted">${k}</span><b>${money(v)}</b></div>`).join('')}</div><div class="toolbar"><button class="btn" onclick="openForm('transactions')">+ Entrée / Sortie / Transfert</button><button class="btn btn2" onclick="audit('Clôture de caisse');toast('Clôture enregistrée dans le journal')">Clôture du jour</button></div>${table('transactions',MOD.transactions.cols)}`}
@@ -336,7 +348,14 @@ function trash(){return `<h1>🗑️ Corbeille</h1>${S.corbeille.map(x=>`<div cl
 function restoreTrash(id){const i=S.corbeille.findIndex(x=>x.id===id),x=S.corbeille[i];S[x.coll].unshift(x.item);S.corbeille.splice(i,1);audit('Restauration '+x.coll);save();render()}
 load();const sid=sessionStorage.getItem('bpm_user');me=S.users.find(u=>u.id===sid&&u.actif==='Oui')||null;
 setTimeout(()=>{const sp=$('#splash');sp.classList.add('hide');me?render():showLogin();setTimeout(()=>sp.style.display='none',420)},1150);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const APP_VERSION='2026-12-23-v5';
+let swRegistration=null,waitingWorker=null,updateRefreshing=false;
+function showUpdateBanner(worker){if(worker)waitingWorker=worker;if(document.getElementById('updateBanner'))return;const d=document.createElement('div');d.id='updateBanner';d.className='update-banner';d.innerHTML='<div><b>🔄 Nouvelle mise à jour disponible</b><span>Tes données restent sauvegardées.</span></div><button class="btn small" onclick="applyUpdate()">Mettre à jour</button>';document.body.appendChild(d)}
+function applyUpdate(){toast('Mise à jour en cours...');if(waitingWorker)waitingWorker.postMessage({type:'SKIP_WAITING'});else setTimeout(()=>location.reload(),500)}
+function checkForUpdate(){if(!navigator.onLine)return;if(swRegistration)swRegistration.update().catch(()=>{});fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.version&&v.version!==APP_VERSION){if(swRegistration)swRegistration.update().catch(()=>{});setTimeout(()=>showUpdateBanner(waitingWorker),1600)}}).catch(()=>{})}
+if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateRefreshing)return;updateRefreshing=true;location.reload()});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{swRegistration=reg;if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)showUpdateBanner(nw)})});checkForUpdate();setInterval(checkForUpdate,60000)}).catch(()=>{})}
 window.addEventListener('offline',()=>toast('Hors ligne : les données restent dans le téléphone'));
-window.addEventListener('online',()=>toast('Internet revenu'));
+window.addEventListener('online',()=>{toast('Internet revenu, vérification des mises à jour...');checkForUpdate()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForUpdate()});
+window.addEventListener('focus',checkForUpdate);
 </script></body></html>
