@@ -1,0 +1,62 @@
+GESTION BPM BENGALY - VERSION 2026-12-28-v7-si
+================================================
+
+MISE A JOUR V7 - SYSTEME D'INFORMATION PROPRE, SANS DOUBLONS
+------------------------------------------------------------
+Cette version nettoie les doublons et protege les liens entre :
+clients, chantiers, devis, factures, stock, mouvements, paies,
+depenses et caisse.
+
+FICHIERS A REMPLACER SUR GITHUB
+------------------------------
+Dans le depot dianguinet31-wq/gestion-bpm, remplacez a la racine :
+- index.html
+- sw.js
+- version.json
+- worker.js
+- manifest.webmanifest
+- icon-192.png
+- icon-512.png
+- README.md
+- LISEZ-MOI-SYNCHRONISATION.txt
+
+NE SUPPRIMEZ PAS les fichiers deja sur GitHub :
+- wrangler.toml : il contient ou protege la configuration Cloudflare KV
+- .assetsignore
+- logo_bpm.jpg
+
+Le fichier wrangler.toml n'est volontairement pas dans ce zip de mise a jour,
+pour ne pas ecraser l'ID KV ou le binding deja configures.
+
+APRES LE DEPLOIEMENT CLOUDFLARE
+------------------------------
+1. Ouvrez l'application sur ordinateur.
+2. Attendez le message de mise a jour, puis touchez Mettre a jour.
+3. Verifiez le bouton vert : Synchronise.
+4. Faites la meme chose sur le telephone.
+5. Test rapide : ajoutez un client TEST-PC sur ordinateur, attendez
+   Synchronise, puis verifiez sur telephone.
+6. Supprimez ensuite le client de test s'il n'est lie a aucun chantier,
+   devis, facture, SAV ou agenda.
+
+SYNCHRONISATION DEJA CONFIGUREE
+-------------------------------
+- Les donnees restent dans l'appareil pour travailler hors ligne.
+- Avec internet, elles sont envoyees dans Cloudflare KV.
+- L'autre appareil recupere les memes donnees.
+- Un numero de version evite d'ecraser les nouveaux enregistrements.
+- Le code secret BPM_SYNC_CODE ne doit jamais etre mis dans GitHub.
+
+SI LE BOUTON DIT "PAS ENCORE BRANCHEE"
+--------------------------------------
+Verifiez dans Cloudflare :
+- le KV existe ;
+- le binding s'appelle BPM_KV ;
+- le secret s'appelle BPM_SYNC_CODE ;
+- le dernier deploiement est termine sans erreur.
+
+CONFLIT
+-------
+Si ordinateur et telephone modifient en meme temps hors ligne,
+l'application demande de choisir : donnees du serveur ou donnees
+de cet appareil. Elle n'ecrase rien toute seule.
