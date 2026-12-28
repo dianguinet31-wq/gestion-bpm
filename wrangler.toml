@@ -1,0 +1,13 @@
+name = "gestion-bpm-bengaly"
+main = "worker.js"
+compatibility_date = "2026-12-28"
+workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "BPM_KV"
+id = "ed27564a7e714bca842b1c93ab24191d"
